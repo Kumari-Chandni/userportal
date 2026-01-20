@@ -8,15 +8,278 @@
     <!-- Bootstrap CSS -->
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.4.1/dist/css/bootstrap.min.css" integrity="sha384-Vkoo8x4CGsO3+Hhxv8T/Q5PaXtkKtu6ug5TOeNV6gBiFeWPGFN9MuhOf23Q9Ifjh" crossorigin="anonymous">
 
-    <title>Hello, world!</title>
+    <title>Sign up</title>
+    
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      
+      body {
+        background: #ba6de3;
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        padding: 20px;
+      }
+      
+      .signup-container {
+        background: white;
+        border-radius: 15px;
+        padding: 40px;
+        width: 100%;
+        max-width: 500px;
+      }
+      
+      
+      .signup-header {
+        text-align: center;
+        margin-bottom: 30px;
+      }
+      
+      .signup-header h1 {
+        color: #333;
+        font-size: 32px;
+        font-weight: 600;
+        margin-bottom: 10px;
+      }
+      
+      .signup-header p {
+        color: #666;
+        font-size: 14px;
+      }
+      
+      .form-group {
+        margin-bottom: 20px;
+      }
+      
+      .form-group label {
+        font-weight: 500;
+        color: #333;
+        margin-bottom: 8px;
+        display: block;
+        font-size: 14px;
+      }
+      
+      .form-control {
+        border: 2px solid #e0e0e0;
+        border-radius: 8px;
+        font-size: 14px;
+        width: 100%;
+      }
+        
+    </style>
   </head>
+  <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
   <body>
-    <h1>Hello, world!</h1>
+    <div class="signup-container">
+      <div class="signup-header">
+        <h1>Sign Up</h1>
+        <p>Create your account to get started</p>
+      </div>
+      
+      <form id="signup-form">
+        <div class="form-group">
+          <label for="first_name">First Name</label>
+          <input type="text" class="form-control" id="first_name" name="first_name" placeholder="Enter your first name">
+          <span class="error-message" id="first_name_error"></span>
+        </div>
+        
+        <div class="form-group">
+          <label for="last_name">Last Name</label>
+          <input type="text" class="form-control" id="last_name" name="last_name" placeholder="Enter your last name">
+          <span class="error-message" id="last_name_error"></span>
+        </div>
+        
+        <div class="form-group">
+          <label for="email">Email Address</label>
+          <input type="email" class="form-control" id="email" name="email" placeholder="Enter your email">
+          <span class="error-message" id="email_error"></span>
+        </div>
+        
+        <div class="form-group">
+          <label for="password">Password</label>
+          <input type="password" class="form-control" id="password" name="password" placeholder="Enter your password (min. 6 characters)">
+          <span class="error-message" id="password_error"></span>
+        </div>
+        
+        <div class="form-group">
+          <label for="user_type">User Type</label>
+          <select class="form-control" id="user_type" name="user_type">
+            <option value="">Select user type</option>
+            <option value="Employee">Employee</option>
+            <option value="Dealer">Dealer</option>
+          </select>
+          <span class="error-message" id="user_type_error"></span>
+        </div>
+        
+        <button type="submit" class="btn btn-primary">Sign Up</button>
+      </form>
+    </div>
 
-    <!-- Optional JavaScript -->
-    <!-- jQuery first, then Popper.js, then Bootstrap JS -->
-    <script src="https://code.jquery.com/jquery-3.4.1.slim.min.js" integrity="sha384-J6qa4849blE2+poT4WnyKhv5vZF5SrPo0iEjwBvKU7imGFAV0wwj1yYfoRSJoZ+n" crossorigin="anonymous"></script>
+    
+    <!-- Popper.js, then Bootstrap JS (jQuery already loaded above) -->
     <script src="https://cdn.jsdelivr.net/npm/popper.js@1.16.0/dist/umd/popper.min.js" integrity="sha384-Q6E9RHvbIyZFJoft+2mJbHaEWldlvI9IOYy5n3zV9zzTtmI3UksdQRVvoxMfooAo" crossorigin="anonymous"></script>
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@4.4.1/dist/js/bootstrap.min.js" integrity="sha384-wfSDF2E50Y2D1uUdj0O3uMBJnjuUD4Ih7YwaYd1iqfktj0Uod8GCExl3Og8ifwB6" crossorigin="anonymous"></script>
   </body>
+  <script>
+    $(document).ready(function(){
+      
+      // Validation functions
+      function validateFirstName(firstName) {
+        if (firstName.trim() === '') {
+          showError('first_name', 'First name is required');
+          return false;
+        }
+        showSuccess('first_name');
+        return true;
+      }
+      
+      function validateLastName(lastName) {
+        if (lastName.trim() === '') {
+          showError('last_name', 'Last name is required');
+          return false;
+        }
+        showSuccess('last_name');
+        return true;
+      }
+      
+      function validateEmail(email) {
+        if (email.trim() === '') {
+          showError('email', 'Email is required');
+          return false;
+        }
+        var emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+        if (!emailRegex.test(email.trim())) {
+          showError('email', 'Please enter a valid email address');
+          return false;
+        }
+        showSuccess('email');
+        return true;
+      }
+      
+      function validatePassword(password) {
+        if (password === '') {
+          showError('password', 'Password is required');
+          return false;
+        }
+        showSuccess('password');
+        return true;
+      }
+      
+      function validateUserType(userType) {
+        if (userType === '') {
+          showError('user_type', 'Please select a user type');
+          return false;
+        }
+        showSuccess('user_type');
+        return true;
+      }
+      
+
+      function showError(fieldId, message) {
+        $('#' + fieldId).addClass('error').removeClass('valid');
+        $('#' + fieldId + '_error').text(message).addClass('show');
+      }
+      
+      function showSuccess(fieldId) {
+        $('#' + fieldId).removeClass('error').addClass('valid');
+        $('#' + fieldId + '_error').removeClass('show').text('');
+      }
+      
+      function clearError(fieldId) {
+        $('#' + fieldId).on('input change', function() {
+          if ($(this).hasClass('error')) {
+            $(this).removeClass('error');
+            $('#' + fieldId + '_error').removeClass('show').text('');
+          }
+        });
+      }
+      
+      clearError('first_name');
+      clearError('last_name');
+      clearError('email');
+      clearError('password');
+      clearError('user_type');
+      
+    
+      
+      $('#signup-form').submit(function(e){
+        e.preventDefault();
+        
+        $('.form-control').removeClass('error valid');
+        $('.error-message').removeClass('show').text('');
+        
+        var isValid = true;
+        
+        var first_name = $('#first_name').val();
+        var last_name = $('#last_name').val();
+        var email = $('#email').val();
+        var password = $('#password').val();
+        var user_type = $('#user_type').val();
+        
+        if (!validateFirstName(first_name)) isValid = false;
+        if (!validateLastName(last_name)) isValid = false;
+        if (!validateEmail(email)) isValid = false;
+        if (!validatePassword(password)) isValid = false;
+        if (!validateUserType(user_type)) isValid = false;
+        if (!isValid) {
+          return false;
+        }
+        
+        $.ajax({
+          url : 'http://localhost/userportal/index.php/AuthController/index',
+          type : 'POST',
+          data : {
+            'first_name' : first_name,
+            'last_name' : last_name,
+            'email' : email,
+            'password' : password,
+            'user_type' : user_type
+          },
+          success : function(response){
+            console.log(response);
+            
+            if (response.success) {
+              alert(response.message);
+              $('#signup-form')[0].reset();
+              $('.form-control').removeClass('valid error');
+              setTimeout(function() {
+                window.location.href = 'http://localhost/userportal/index.php/AuthController/signin';
+              }, 1000);
+            } else {
+              if (response.errors) {
+                $.each(response.errors, function(field, error) {
+                  showError(field, error);
+                });
+              } else if (response.message) {
+                alert(response.message);
+              }
+            }
+          },
+          error : function(xhr, status, error){
+            $submitBtn.prop('disabled', false).text('Sign Up');
+            
+            try {
+              var response = JSON.parse(xhr.responseText);
+              if (response.errors) {
+                $.each(response.errors, function(field, error) {
+                  showError(field, error);
+                });
+              } else if (response.message) {
+                alert(response.message);
+              }
+            } catch (e) {
+              alert('An error occurred. Please try again.');
+              console.log('Error:', xhr.responseText);
+            }
+          }
+        });
+      });
+    });
+  </script>
 </html>
